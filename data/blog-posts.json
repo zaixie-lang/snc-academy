@@ -1,34 +1,34 @@
 {
-  "updated_at": "2026-12-01T11:10:47.877045+00:00",
+  "updated_at": "2026-12-15T15:55:42.430814+00:00",
   "posts": [
     {
-      "title": "[공지] 아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
+      "title": "아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
       "url": "https://blog.naver.com/hannak74/224461016274",
-      "image": "images/blog/post-224461016274.jpg",
+      "image": "images/blog/post-224461016274.webp",
       "tag": "노피곰 설명회"
     },
     {
       "title": "6~9세 영어교육, 놀이와 학습을 함께 잡을 수 없을까요? 잉글리시팝 전국 가맹 1호점, S&C학원의 새로운 도전",
       "url": "https://blog.naver.com/hannak74/224445855548",
-      "image": "images/blog/post-224445855548.png",
+      "image": "images/blog/post-224445855548.webp",
       "tag": "잉글리시팝"
     },
     {
       "title": "훈민정음 28자는 왜 24자가 됐을까? 사라진 네 글자의 흔적",
       "url": "https://blog.naver.com/hannak74/224433289896",
-      "image": "images/blog/post-224433289896.png",
+      "image": "images/blog/post-224433289896.webp",
       "tag": "훈민정음"
     },
     {
-      "title": "[공지] 2026 철산중학교 1·2학년 기말고사 일정 및 시험 범위 총정리 (12월 15~17일)",
-      "url": "https://blog.naver.com/hannak74/224498636915",
-      "image": "images/blog/post-224498636915.png",
+      "title": "[스토리세계사] 히든 피겨스 ② 컴퓨터의 계산을 검증한 여자, 캐서린 존슨― 인간 컴퓨터에서 전자컴퓨터로, 그리고 AI 시대까지",
+      "url": "https://blog.naver.com/hannak74/224512436970",
+      "image": "images/blog/post-224512436970.webp",
       "tag": "LATEST"
     },
     {
-      "title": "달력의 역사 ⑧-1 조선에서도 44일이 사라졌다1895년 11월 16일 다음 날은 왜 1896년 1월 1일이었을까?",
-      "url": "https://blog.naver.com/hannak74/224479524872",
-      "image": "images/blog/post-224479524872.png",
+      "title": "달력의 역사 ⑧-2 설날을 되찾기까지 93년우리는 왜 설을 두 번 쇠게 되었을까?",
+      "url": "https://blog.naver.com/hannak74/224479543457",
+      "image": "images/blog/post-224479543457.webp",
       "tag": "RECENT"
     }
   ],
@@ -37,7 +37,7 @@
       {
         "title": "아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
         "url": "https://blog.naver.com/hannak74/224461016274",
-        "image": "images/blog/post-224461016274.jpg",
+        "image": "images/blog/post-224461016274.webp",
         "tag": "노피곰"
       }
     ],
@@ -45,7 +45,7 @@
       {
         "title": "잉글리시팝 이야기",
         "url": "https://blog.naver.com/hannak74/224445855548",
-        "image": "images/blog/post-224445855548.png",
+        "image": "images/blog/post-224445855548.webp",
         "tag": "잉글리시팝"
       }
     ],
@@ -69,6 +69,18 @@
         "url": "https://blog.naver.com/hannak74/224494976388",
         "image": "images/blog/post-224494976388.png",
         "tag": "강담수학 수리감각훈련"
+      },
+      {
+        "title": "돼지 12형제의 소풍｜11마리가 되었다가 13마리가 된 까닭은? 수학과 MECE 이야기",
+        "url": "https://blog.naver.com/hannak74/224464913978",
+        "image": "images/blog/post-224464913978.png",
+        "tag": "강담수학"
+      },
+      {
+        "title": "중2 도형 풀이① 보조선 그리기 전에 꼭 먼저 해야 할 5가지",
+        "url": "https://blog.naver.com/hannak74/224419848083",
+        "image": "images/blog/post-224419848083.png",
+        "tag": "강담수학"
       }
     ],
     "haebub-reading": [
