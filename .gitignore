@@ -1,0 +1,10 @@
+# Local admin program, launcher, backups & runtime artifacts (never deploy publicly)
+admin.html
+admin.css
+admin.js
+scripts/admin_server.py
+scripts/launch_admin.ps1
+scripts/launch_admin.cmd
+backups/
+data/admin-pages.json
+scripts/__pycache__/

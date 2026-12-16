@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-19T02:56:24.919680+00:00",
+  "updated_at": "2026-12-01T11:10:47.877045+00:00",
   "posts": [
     {
       "title": "[공지] 아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
@@ -20,16 +20,72 @@
       "tag": "훈민정음"
     },
     {
-      "title": "실력 이전에 태도입니다｜신입사원 직장생활 이야기",
-      "url": "https://blog.naver.com/hannak74/224467584322",
-      "image": "images/blog/post-224467584322.png",
+      "title": "[공지] 2026 철산중학교 1·2학년 기말고사 일정 및 시험 범위 총정리 (12월 15~17일)",
+      "url": "https://blog.naver.com/hannak74/224498636915",
+      "image": "images/blog/post-224498636915.png",
       "tag": "LATEST"
     },
     {
-      "title": "스토리세계사 ⑧ 〈에비타〉, 아르헨티나여 나를 위해 울지 말아요",
-      "url": "https://blog.naver.com/hannak74/224478171480",
-      "image": "images/blog/post-224478171480.png",
+      "title": "달력의 역사 ⑧-1 조선에서도 44일이 사라졌다1895년 11월 16일 다음 날은 왜 1896년 1월 1일이었을까?",
+      "url": "https://blog.naver.com/hannak74/224479524872",
+      "image": "images/blog/post-224479524872.png",
       "tag": "RECENT"
     }
-  ]
+  ],
+  "brands": {
+    "nopigom": [
+      {
+        "title": "아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
+        "url": "https://blog.naver.com/hannak74/224461016274",
+        "image": "images/blog/post-224461016274.jpg",
+        "tag": "노피곰"
+      }
+    ],
+    "english-pop": [
+      {
+        "title": "잉글리시팝 이야기",
+        "url": "https://blog.naver.com/hannak74/224445855548",
+        "image": "images/blog/post-224445855548.png",
+        "tag": "잉글리시팝"
+      }
+    ],
+    "english-eye": [
+      {
+        "title": "초등 영어, 강의수업 vs 자기주도학습 우리 아이 선택 기준 (철산동 영어학원 SNC)",
+        "url": "https://blog.naver.com/hannak74/224236921138",
+        "image": "images/blog/post-224236921138.jpg",
+        "tag": "잉글리시아이"
+      }
+    ],
+    "kangdam-math": [
+      {
+        "title": "철산동 강담수학이 문을 열었습니다 S&C학원 2관 확장 오픈",
+        "url": "https://blog.naver.com/hannak74/224402757866",
+        "image": "images/blog/post-224402757866.jpg",
+        "tag": "강담수학"
+      },
+      {
+        "title": "검산도 실력이다 ― 첫 KMM 전국수학진단평가를 마치고. 강담수학의 수리감각 이야기",
+        "url": "https://blog.naver.com/hannak74/224494976388",
+        "image": "images/blog/post-224494976388.png",
+        "tag": "강담수학 수리감각훈련"
+      }
+    ],
+    "haebub-reading": [
+      {
+        "title": "한권 제대로 책읽기의 힘, 철산한신 해법독서논술",
+        "url": "https://blog.naver.com/hannak74/223888100493",
+        "image": "images/blog/post-223888100493.png",
+        "tag": "강담독서"
+      }
+    ],
+    "kangdam-studycafe": [
+      {
+        "title": "[철산한신단지 조용하고 깨끗한, 강담스터디카페]",
+        "url": "https://blog.naver.com/hannak74/224427957132",
+        "image": "images/blog/post-224427957132.jpg",
+        "tag": "강담스터디카페"
+      }
+    ]
+  }
 }

@@ -35,3 +35,6 @@ html{overflow-anchor:none}.brand-inline{scroll-margin-top:100px}.brand-gallery v
 .brand-related img{aspect-ratio:1/1;object-fit:contain;border-radius:6px}
 @media(min-width:768px){.brand-gallery[data-layout="c"]{grid-template-columns:minmax(0,1fr) minmax(0,.78fr)}.brand-gallery[data-layout="d"]{grid-template-columns:repeat(4,minmax(0,1fr));max-width:none}}
 @media(max-width:767px){.brand-gallery{gap:10px}.brand-gallery[data-layout="fallback"] figure:last-child:nth-child(odd){width:calc((100% - 10px)/2)}.brand-related{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.brand-related a{padding:8px;font-size:.78rem;line-height:1.45;overflow-wrap:anywhere}.brand-related:has(>a:only-child){grid-template-columns:1fr}}
+.program-detail .brand-related{grid-template-columns:1fr;margin-top:10px;gap:10px}
+.program-detail .brand-related a{max-width:none;margin:0;padding:10px;font-size:.86rem;line-height:1.45}
+.program-detail .brand-related img{aspect-ratio:16/9;max-height:150px!important}

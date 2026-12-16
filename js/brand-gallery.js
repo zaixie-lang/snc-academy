@@ -17,6 +17,9 @@
   if(g.dataset.layout==='c')fs.filter(f=>!f.classList.contains('is-portrait')).forEach((f,i)=>f.style.setProperty('--gallery-row',i+1));
  }
  function card(r,url,title,image,label){const a=el('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(image){const im=el('img');im.alt='';im.loading='eager';im.decoding='async';im.onerror=()=>im.remove();im.src=image;a.append(im)}if(label)a.append(el('span',label));a.append(el('strong',title));r.append(a)}
+ let blogDataPromise=null;
+ function getBlogData(){if(!blogDataPromise){blogDataPromise=fetch('data/blog-posts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null)}return blogDataPromise}
+ function renderBrandBlogs(r,brandPosts){for(const post of brandPosts){if(!post||!post.url||!post.title)continue;const label=(post.tag?post.tag+' · ':'')+'관련 블로그 살펴보기 ↗';card(r,post.url,post.title,post.image||'images/blog-fallback-web.webp',label)}}
  for(const p of document.querySelectorAll('.brand-inline[data-brand]')){
   const slug=p.dataset.brand;if(!/^[a-z0-9-]+$/.test(slug))continue;
   const t=document.querySelector('[aria-controls="'+p.id+'"]'),g=p.querySelector('.brand-gallery'),r=p.querySelector('.brand-related');if(!t||!g||!r)continue;
@@ -24,17 +27,33 @@
   function place(){if(mq.matches)owner.after(p);else marker.after(p)}place();mq.addEventListener('change',place);
   const base='images/brands/'+slug+'/gallery/';let loaded=false;
   async function load(){if(loaded)return;loaded=true;try{
-   const response=await fetch('data/'+slug+'.json',{cache:'no-store'});if(!response.ok)throw Error();const c=await response.json();g.replaceChildren();r.replaceChildren();
+   const [c,blogData]=await Promise.all([fetch('data/'+slug+'.json',{cache:'no-store'}).then(res=>{if(!res.ok)throw Error();return res.json()}),getBlogData()]);g.replaceChildren();r.replaceChildren();
    for(const item of (c.gallery||[]).filter(x=>x.type==='image'&&validFile(x.file)).slice(0,4)){
-    const f=el('figure'),a=el('a'),im=el('img'),cap=el('figcaption',item.title||'');a.href=base+item.file;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(item.title||'사진')+' 확대 보기');im.alt=item.title||'';im.loading='eager';im.decoding='async';
+    const ver=typeof item.v==='string'&&/^[\w-]+$/.test(item.v)?'?v='+item.v:'';
+    const f=el('figure'),a=el('a'),im=el('img'),cap=el('figcaption',item.title||'');a.href=base+item.file+ver;a.target='_blank';a.rel='noopener noreferrer';a.setAttribute('aria-label',(item.title||'사진')+' 확대 보기');im.alt=item.title||'';im.loading='eager';im.decoding='async';
     const orient=()=>{if(!im.naturalWidth)return;f.classList.toggle('is-portrait',im.naturalHeight>im.naturalWidth);arrange(g)};im.addEventListener('load',orient);im.addEventListener('error',()=>{f.remove();arrange(g)});a.append(im);f.append(a,cap);g.append(f);im.src=a.href;if(im.complete)orient();
     a.addEventListener('click',e=>{if(typeof viewer.showModal!=='function'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();full.src=a.href;full.alt=im.alt;viewer.showModal()});
    }arrange(g);
    if(c.youtube&&validId(c.youtube.id))card(r,'https://www.youtube.com/watch?v='+c.youtube.id,c.youtube.title||'관련 영상',thumb(c.youtube.id),'유튜브 영상 보기 ↗');
    if(c.clip&&typeof c.clip.url==='string'&&c.clip.url.startsWith('https://clip.naver.com/'))card(r,c.clip.url,c.clip.title,c.clip.image,'');
-   if(c.blog&&/^\d+$/.test(c.blog.id)){let image=c.blog.image||'';try{const res=await fetch('data/blog-posts.json',{cache:'no-store'});const d=await res.json();const post=(d.posts||[]).find(x=>x.url&&x.url.endsWith('/'+c.blog.id));if(post&&post.image)image=post.image}catch{}card(r,'https://blog.naver.com/hannak74/'+c.blog.id,c.blog.title,image,'관련 블로그 살펴보기 ↗')}
+   const configuredPosts=blogData&&blogData.brands&&Array.isArray(blogData.brands[slug])?blogData.brands[slug]:null;
+   if(configuredPosts){renderBrandBlogs(r,configuredPosts)}
+   else if(c.blog&&/^\d+$/.test(c.blog.id)){let image=c.blog.image||'';const post=((blogData&&blogData.posts)||[]).find(x=>x.url&&x.url.endsWith('/'+c.blog.id));if(!image&&post&&post.image)image=post.image;card(r,'https://blog.naver.com/hannak74/'+c.blog.id,c.blog.title,image,'관련 블로그 살펴보기 ↗')}
   }catch{loaded=false;g.textContent='갤러리를 불러오지 못했습니다.'}}
   t.addEventListener('click',e=>{e.preventDefault();e.stopImmediatePropagation();const opening=p.hidden;document.querySelectorAll('.program-expand').forEach(b=>{b.setAttribute('aria-expanded','false');const x=document.getElementById(b.getAttribute('aria-controls'));if(x)x.hidden=true});if(opening){p.querySelectorAll('img[data-src]').forEach(im=>{im.src=im.dataset.src;im.removeAttribute('data-src')});p.hidden=false;t.setAttribute('aria-expanded','true');load();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!p.hidden)scroll(p)}))}else requestAnimationFrame(()=>scroll(owner))},true);
   p.querySelector('.brand-close').onclick=()=>{t.click();t.focus({preventScroll:true})};new MutationObserver(()=>{if(p.hidden&&viewer.open)viewer.close()}).observe(p,{attributes:true,attributeFilter:['hidden']});
  }
+ getBlogData().then(blogData=>{
+  if(!blogData||!blogData.brands)return;
+  for(const detail of document.querySelectorAll('.program-detail[data-brand]')){
+   const slug=detail.dataset.brand;
+   const brandPosts=Array.isArray(blogData.brands[slug])?blogData.brands[slug]:null;
+   if(!brandPosts)continue;
+   detail.querySelectorAll(':scope > a, :scope > .brand-related').forEach(node=>node.remove());
+   if(!brandPosts.length)continue;
+   const box=el('div');box.className='brand-related';
+   renderBrandBlogs(box,brandPosts);
+   detail.append(box);
+  }
+ });
 })();

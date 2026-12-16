@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from io import BytesIO
 from PIL import Image, ImageOps
+import hashlib
 import html
 import json
 from pathlib import Path
@@ -310,6 +311,60 @@ def cleanup_unused_cache_images(active_images):
                 old.unlink(missing_ok=True)
 
 
+def resolve_configured_post(post_cfg, fallback_tag, details_cache, image_cache, prev_by_id):
+    """Resolve a configured pinned post (main or brand) using custom fields or auto-collection."""
+    if isinstance(post_cfg, (str, int)):
+        raw_target = str(post_cfg).strip()
+        tag = fallback_tag
+        custom_title = ''
+        custom_image = ''
+    elif isinstance(post_cfg, dict):
+        raw_target = str(post_cfg.get('id') or post_cfg.get('url') or post_cfg.get('log_no') or '').strip()
+        tag = str(post_cfg.get('tag') or '').strip() or fallback_tag
+        custom_title = str(post_cfg.get('title') or '').strip()
+        custom_image = str(post_cfg.get('image') or '').strip()
+    else:
+        return None
+
+    log_no = extract_log_no(raw_target)
+    if not log_no:
+        return None
+
+    url = build_naver_url(log_no)
+    prev_entry = prev_by_id.get(log_no, {})
+
+    custom_image_clean = custom_image.split('?')[0]
+    auto_title, auto_image_url = '', ''
+    if not custom_title or not (custom_image_clean and (ROOT / custom_image_clean).is_file()):
+        if log_no not in details_cache:
+            details_cache[log_no] = fetch_post_details(log_no)
+        auto_title, auto_image_url = details_cache[log_no]
+
+    final_title = custom_title or auto_title or prev_entry.get('title') or 'S&C ACADEMY 공식 블로그'
+
+    if custom_image_clean and (ROOT / custom_image_clean).is_file():
+        ver = hashlib.sha256((ROOT / custom_image_clean).read_bytes()).hexdigest()[:10]
+        final_image = f'{custom_image_clean}?v={ver}'
+    else:
+        if log_no not in image_cache:
+            image_cache[log_no] = download_post_image(auto_image_url, log_no)
+        downloaded = image_cache[log_no]
+        prev_img_clean = prev_entry.get('image', '').split('?')[0]
+        if downloaded:
+            final_image = downloaded
+        elif prev_img_clean and not Path(prev_img_clean).name.startswith('pinned-') and (ROOT / prev_img_clean).is_file():
+            final_image = prev_img_clean
+        else:
+            final_image = FALLBACK
+
+    return {
+        'title': final_title,
+        'url': url,
+        'image': final_image,
+        'tag': tag,
+    }
+
+
 def main():
     cfg = json.loads(CFG_FILE.read_text(encoding='utf-8'))
     cfg_posts = cfg.get('posts') or cfg.get('rolling_posts') or []
@@ -321,51 +376,35 @@ def main():
              'image': cfg.get('pinned_image_source', '')}
         ]
 
+    prev_data = {}
+    prev_by_id = {}
+    if OUT.is_file():
+        try:
+            prev_data = json.loads(OUT.read_text(encoding='utf-8'))
+            for prev_item in prev_data.get('posts', []):
+                pid = extract_log_no(prev_item.get('url', ''))
+                if pid:
+                    prev_by_id[pid] = prev_item
+            for brand_list in (prev_data.get('brands') or {}).values():
+                if isinstance(brand_list, list):
+                    for prev_item in brand_list:
+                        pid = extract_log_no(prev_item.get('url', ''))
+                        if pid and pid not in prev_by_id:
+                            prev_by_id[pid] = prev_item
+        except Exception:
+            prev_data = {}
+
+    details_cache = {}
+    image_cache = {}
     posts = []
     default_tags = ['노피곰 설명회', '철산중 영어시험 분석', '강담수학']
 
     # 1. Process pinned posts (지정글)
     for index, post_cfg in enumerate(cfg_posts):
-        if isinstance(post_cfg, (str, int)):
-            raw_target = str(post_cfg).strip()
-            tag = default_tags[index] if index < len(default_tags) else 'S&C BLOG'
-            custom_title = ''
-            custom_image = ''
-        elif isinstance(post_cfg, dict):
-            raw_target = str(post_cfg.get('id') or post_cfg.get('url') or post_cfg.get('log_no') or '').strip()
-            tag = post_cfg.get('tag') or (default_tags[index] if index < len(default_tags) else 'S&C BLOG')
-            custom_title = post_cfg.get('title', '').strip()
-            custom_image = post_cfg.get('image', '').strip()
-        else:
-            continue
-
-        log_no = extract_log_no(raw_target)
-        if not log_no:
-            continue
-
-        url = build_naver_url(log_no)
-
-        # Use title/image from config if explicitly set; otherwise fetch from Naver blog
-        auto_title, auto_image_url = '', ''
-        if not custom_title or not custom_image:
-            auto_title, auto_image_url = fetch_post_details(log_no)
-
-        final_title = custom_title or auto_title or 'S&C ACADEMY 공식 블로그'
-
-        # Determine image
-        if custom_image and (ROOT / custom_image).is_file():
-            final_image = custom_image
-        else:
-            downloaded = download_post_image(auto_image_url, log_no)
-            final_image = downloaded or FALLBACK
-
-        post_entry = {
-            'title': final_title,
-            'url': url,
-            'image': final_image,
-            'tag': tag,
-        }
-        posts.append(post_entry)
+        fallback_tag = default_tags[index] if index < len(default_tags) else 'S&C BLOG'
+        entry = resolve_configured_post(post_cfg, fallback_tag, details_cache, image_cache, prev_by_id)
+        if entry:
+            posts.append(entry)
 
     # 2. Fetch 2 recent posts from RSS feed excluding pinned URLs
     pinned_urls = [p['url'] for p in posts]
@@ -375,9 +414,13 @@ def main():
     for idx, candidate in enumerate(recent_candidates):
         url = candidate['url']
         log_no = extract_log_no(url)
-        auto_title, auto_image_url = fetch_post_details(log_no)
+        if log_no not in details_cache:
+            details_cache[log_no] = fetch_post_details(log_no)
+        auto_title, auto_image_url = details_cache[log_no]
         final_title = auto_title or candidate.get('title') or 'S&C ACADEMY 공식 블로그'
-        downloaded = download_post_image(auto_image_url, log_no)
+        if log_no not in image_cache:
+            image_cache[log_no] = download_post_image(auto_image_url, log_no)
+        downloaded = image_cache[log_no]
         final_image = downloaded or FALLBACK
         tag = recent_tags[idx] if idx < len(recent_tags) else 'LATEST'
 
@@ -389,9 +432,8 @@ def main():
         })
 
     # Fallback to existing posts if RSS fetch failed and we have fewer than 5 posts
-    if len(posts) < 5 and OUT.is_file():
+    if len(posts) < 5 and prev_data:
         try:
-            prev_data = json.loads(OUT.read_text(encoding='utf-8'))
             prev_posts = prev_data.get('posts', [])
             existing_urls = {clean_url(p['url']) for p in posts}
             for p in prev_posts:
@@ -404,9 +446,28 @@ def main():
         except Exception as exc:
             print(f'Warning: Failed to load previous posts for fallback: {exc}')
 
+    # 3. Process brand-specific pinned posts (브랜드별 독립 지정글)
+    brands_cfg = cfg.get('brands') or {}
+    brands_out = {}
+    if isinstance(brands_cfg, dict):
+        for brand_slug, brand_items in brands_cfg.items():
+            if not isinstance(brand_items, list):
+                continue
+            resolved_brand = []
+            for post_cfg in brand_items:
+                entry = resolve_configured_post(post_cfg, brand_slug, details_cache, image_cache, prev_by_id)
+                if entry:
+                    resolved_brand.append(entry)
+            brands_out[brand_slug] = resolved_brand
+
     # Migrate active legacy automatic caches even when network fetch fails.
-    for post in posts:
-        path = ROOT / post.get('image', '')
+    all_entries = list(posts)
+    for brand_list in brands_out.values():
+        all_entries.extend(brand_list)
+
+    for post in all_entries:
+        raw_img = post.get('image', '').split('?')[0]
+        path = ROOT / raw_img
         if path.parent == IMAGE_DIR and re.fullmatch(r'(?:post|latest)-\d+\.(?:png|jpg|jpeg|img)', path.name) and path.is_file():
             try:
                 target = path.with_suffix('.webp')
@@ -414,7 +475,7 @@ def main():
                 post['image'] = 'images/blog/' + target.name
             except Exception as exc:
                 print(f'Keeping existing image {path.name}: {exc}')
-        elif post.get('image') == 'images/blog-fallback.png':
+        elif raw_img == 'images/blog-fallback.png':
             post['image'] = FALLBACK
 
     # Save data/blog-posts.json atomically
@@ -422,12 +483,18 @@ def main():
         'updated_at': datetime.now(timezone.utc).isoformat(),
         'posts': posts,
     }
+    if brands_out:
+        result['brands'] = brands_out
     temp = OUT.with_suffix('.tmp')
     temp.write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     temp.replace(OUT)
 
     # Clean up only unreferenced auto-cache images
-    active_images = {Path(p['image']).name for p in posts if p['image'].startswith('images/blog/')}
+    active_images = {
+        Path(p['image'].split('?')[0]).name
+        for p in all_entries
+        if p.get('image', '').startswith('images/blog/')
+    }
     cleanup_unused_cache_images(active_images)
 
     print(f'Successfully updated {len(posts)} rolling posts.')
