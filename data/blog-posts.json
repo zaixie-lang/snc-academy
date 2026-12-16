@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15T15:55:42.430814+00:00",
+  "updated_at": "2026-12-16T08:47:23.802516+00:00",
   "posts": [
     {
       "title": "아이를 믿는다는 것 — 방종임 대표와 함께한 노피곰 광명 학부모 설명회",
@@ -20,15 +20,15 @@
       "tag": "훈민정음"
     },
     {
-      "title": "[스토리세계사] 히든 피겨스 ② 컴퓨터의 계산을 검증한 여자, 캐서린 존슨― 인간 컴퓨터에서 전자컴퓨터로, 그리고 AI 시대까지",
-      "url": "https://blog.naver.com/hannak74/224512436970",
-      "image": "images/blog/post-224512436970.webp",
+      "title": "[스토리세계사] 히든 피겨스 ③ 컴퓨터가 내 일자리를 빼앗는다고? — 도로시 본",
+      "url": "https://blog.naver.com/hannak74/224512458812",
+      "image": "images/blog/post-224512458812.png",
       "tag": "LATEST"
     },
     {
-      "title": "달력의 역사 ⑧-2 설날을 되찾기까지 93년우리는 왜 설을 두 번 쇠게 되었을까?",
-      "url": "https://blog.naver.com/hannak74/224479543457",
-      "image": "images/blog/post-224479543457.webp",
+      "title": "[스토리세계사] 히든 피겨스 ② 컴퓨터의 계산을 검증한 여자, 캐서린 존슨― 인간 컴퓨터에서 전자컴퓨터로, 그리고 AI 시대까지",
+      "url": "https://blog.naver.com/hannak74/224512436970",
+      "image": "images/blog/post-224512436970.webp",
       "tag": "RECENT"
     }
   ],
@@ -97,6 +97,18 @@
         "url": "https://blog.naver.com/hannak74/224427957132",
         "image": "images/blog/post-224427957132.jpg",
         "tag": "강담스터디카페"
+      },
+      {
+        "title": "<미술관 옆 독서실> 7화. 변한 건 넌데, 내가 왜...",
+        "url": "https://blog.naver.com/hannak74/223938205073",
+        "image": "images/blog/post-223938205073.png",
+        "tag": "스터디카페 성장소설"
+      },
+      {
+        "title": "스터디카페에서 하루 10시간, 우리는 무엇을 준비하고 있을까?",
+        "url": "https://blog.naver.com/hannak74/224467611690",
+        "image": "images/blog/post-224467611690.png",
+        "tag": "스터디카페 제대로 이용하기"
       }
     ]
   }

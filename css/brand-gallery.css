@@ -38,3 +38,5 @@ html{overflow-anchor:none}.brand-inline{scroll-margin-top:100px}.brand-gallery v
 .program-detail .brand-related{grid-template-columns:1fr;margin-top:10px;gap:10px}
 .program-detail .brand-related a{max-width:none;margin:0;padding:10px;font-size:.86rem;line-height:1.45}
 .program-detail .brand-related img{aspect-ratio:16/9;max-height:150px!important}
+
+#program-detail-6 .brand-related{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),320px));justify-content:start}#program-detail-6 .brand-related>a{width:100%;max-width:320px;margin:0}#program-detail-6 .brand-related img{aspect-ratio:1/1;max-height:none!important;object-fit:contain}

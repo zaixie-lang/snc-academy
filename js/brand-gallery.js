@@ -58,7 +58,7 @@
     }
     r.classList.toggle('has-video',!!validId(id));
     if(validId(id)){const video=el('div');video.className='managed-video';card(video,v.href,c.video.title||'대표 영상',thumb(id),'▶ 유튜브 영상 보기 ↗');r.append(video)}
-    if(blogs.children.length){if(blogs.children.length===1)blogs.style.gridTemplateColumns='1fr';r.append(blogs);}
+    if(blogs.children.length){r.append(blogs);}
     const channel=safe(c.channel?.url,ytHosts);const nav=p.querySelector('.managed-channel');if(nav){nav.replaceChildren();if(channel)card(nav,channel.href,c.channel.title||'유튜브 채널',null,'▶');nav.hidden=!channel}
     r.hidden=!r.children.length;return;
    }
@@ -78,7 +78,7 @@
    const brandPosts=Array.isArray(blogData.brands[slug])?blogData.brands[slug]:null;
    if(!brandPosts)continue;
    const anchor=detail.querySelector(':scope > p.study-blog-link');
-   detail.querySelectorAll(':scope > a, :scope > .brand-related').forEach(node=>node.remove());
+   detail.querySelectorAll(':scope > .brand-related').forEach(node=>node.remove());
    if(!brandPosts.length){if(anchor)anchor.remove();continue}
    const box=el('div');box.className='brand-related';
    renderBrandBlogs(box,brandPosts);
