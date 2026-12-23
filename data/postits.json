@@ -1,0 +1,157 @@
+{
+    "items":  [
+                  {
+                      "id":  "postit-001",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "7살 아이 다닌 지 3개월 정도 되어갑니다. 처음 입학 당시 단어도 제대로 읽지 못하는 아이였는데 지금은 짧은 책은 제법 잘 읽습니다. 교재 프로그램이 잘 되어 있어 아이가 흥미와 재미를 느끼며 다니고 있네요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "7세 학부모 · 리뷰 발췌·수정"
+                  },
+                  {
+                      "id":  "postit-002",
+                      "brand":  "english-eye",
+                      "type":  "text",
+                      "content":  "아이가 모래바닥에 cat을 썼다고 친정어머니가 연락 주셨어요. 잉글리시아이 다닌 지 한 달 만에… 너무 신기해요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-003",
+                      "brand":  "kangdam-math",
+                      "type":  "text",
+                      "content":  "선생님이 수리감각 문답으로 수학감각을 잘 자극해 주시는 거 같아요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-004",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "한글공부 열심히 잘 하고 있어요. 선생님의 맞춤교육 너무 좋아요.^^ 초등 입학 후에도 꾸준히 보낼 생각입니다!",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌"
+                  },
+                  {
+                      "id":  "postit-005",
+                      "brand":  "kangdam-studycafe",
+                      "type":  "text",
+                      "content":  "수시로 와서 청소하고 관리해 주시니 쾌적한 분위기로 학습에 집중할 수 있어요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-006",
+                      "brand":  "english-pop",
+                      "type":  "text",
+                      "content":  "친구 OO이가 너무 재밌다고 해서 우리 아이도 보냈어요. 너무 재밌대요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-007",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "친한 친구와 함께 노피곰 다니고 싶다고 해서 등록했습니다. 다닌 지 오래되지 않았는데도 한글은 특히 눈에 띄게 관심이 생긴 게 보입니다.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌"
+                  },
+                  {
+                      "id":  "postit-008",
+                      "brand":  "english-eye",
+                      "type":  "text",
+                      "content":  "학원에 가기 싫어하던 아이였는데 강원장님 만나고부터는 학원에 가기 싫단 얘기를 안 해요. 정말 감사해요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-009",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "왜 이제 보냈나 싶을 만큼 적응도 잘하고 재밌어해요~^^ 월~목 꾸준히 하다 보니 한글 읽고 쓰기부터 학교 가기 전 학습 습관 만들기에 큰 도움 되는 것 같습니다~^^",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌"
+                  },
+                  {
+                      "id":  "postit-010",
+                      "brand":  "kangdam-math",
+                      "type":  "text",
+                      "content":  "아이가 문제를 빨리 풀고 열심히 하는 편인데 매일 10문제씩 숙제를 주면서 두세 문제는 살짝 어렵게 내주셔서 도전하는 재미가 있대요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-011",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "첫째 학원을 고민하던 중 노피곰으로 첫 학원을 보냈어요. 학원 너무 일찍 보낸 거 아닌가 싶었는데 보내길 잘했어요! 대만족입니다!! 아이가 집에서 숫자와 한글을 조금씩 읽더라구요~",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌"
+                  },
+                  {
+                      "id":  "postit-012",
+                      "brand":  "kangdam-studycafe",
+                      "type":  "text",
+                      "content":  "사소한 민원에도 즉시 응대해 주세요. 응대가 빨라요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-013",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "아이의 학습태도, 성장과정, 부족함까지 빠짐없는 피드백으로 걱정없이 보내고 있습니다. 특히 아이가 먼저 가고 싶다고 말하고 즐겁게 배우는 모습에 뿌듯하고 놀라운 나날입니다.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌"
+                  },
+                  {
+                      "id":  "postit-014",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "교재가 달라요. 특히 노피곰에는 애들 수준에 맞게 읽기 책이 잘 구성돼 있어서 너무 좋아요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-015",
+                      "brand":  "kangdam-studycafe",
+                      "type":  "text",
+                      "content":  "친절하게 응대해 주시고 주차문제도 잘 알려주셔서 아이와 편하게 공부 데이트 했어요^^",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false,
+                      "author":  "리뷰 발췌",
+                      "receivedAt":  "2024-02-18"
+                  },
+                  {
+                      "id":  "postit-016",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "이제 우리 아이가 책을 읽는다니… 너무 감사해요.",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "postit-017",
+                      "brand":  "nopigom",
+                      "type":  "text",
+                      "content":  "아이가 1년이 넘도록 책을 못 읽었는데… 노피곰 다니고부터 달라지기 시작했어요~",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  },
+                  {
+                      "id":  "english-pop-student-02",
+                      "brand":  "english-pop",
+                      "type":  "text",
+                      "content":  "선생님~ 잉글리시팝 그거 언제 또 해요?",
+                      "author":  "노피곰 학생 · 첫 시범 수업 다음 날",
+                      "createdAt":  "2026-12-23",
+                      "isTest":  false
+                  }
+              ]
+}
