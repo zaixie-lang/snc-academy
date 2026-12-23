@@ -422,3 +422,5 @@
     transition: none;
   }
 }
+
+.postit-test-badge[hidden] { display: none !important; }
