@@ -44,14 +44,19 @@
   --tilt: 0deg;
   --offset-y: 0px;
   --tape-tilt: -1.5deg;
+  --card-w: 224px;
+  --card-min-h: 152px;
+  --postit-font: 'Gaegu', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+  --postit-font-size: 1.02rem;
+  --postit-line-height: 1.38;
   position: relative;
-  flex: 0 0 216px;
-  width: 216px;
-  min-height: 152px;
+  flex: 0 0 var(--card-w);
+  width: var(--card-w);
+  min-height: var(--card-min-h);
   display: flex;
   flex-direction: column;
   gap: 7px;
-  padding: 16px 13px 11px;
+  padding: 16px 14px 12px;
   font: inherit;
   text-align: left;
   color: inherit;
@@ -67,9 +72,40 @@
   z-index: 1;
 }
 
-/* 인접 포스트잇끼리 너비의 약 1/3 겹침 */
-.postit-note + .postit-note {
-  margin-left: -72px;
+/* 후기별 고정 손글씨 서체 4종 (롤링 시 변경되지 않음) */
+.postit-note[data-font="0"],
+.postit-viewer[data-font="0"] {
+  --postit-font: 'Gaegu', 'Pretendard', sans-serif;
+  --postit-font-size: 1.02rem;
+  --postit-line-height: 1.38;
+}
+.postit-note[data-font="1"],
+.postit-viewer[data-font="1"] {
+  --postit-font: 'Nanum Pen Script', 'Pretendard', sans-serif;
+  --postit-font-size: 1.24rem;
+  --postit-line-height: 1.28;
+}
+.postit-note[data-font="2"],
+.postit-viewer[data-font="2"] {
+  --postit-font: 'Hi Melody', 'Pretendard', sans-serif;
+  --postit-font-size: 1.04rem;
+  --postit-line-height: 1.4;
+}
+.postit-note[data-font="3"],
+.postit-viewer[data-font="3"] {
+  --postit-font: 'Nanum Brush Script', 'Pretendard', sans-serif;
+  --postit-font-size: 1.18rem;
+  --postit-line-height: 1.3;
+}
+
+/* 후기별 고정 크기 변형 (본문 가독성 확보) */
+.postit-note[data-size="sm"] { --card-w: 208px; --card-min-h: 144px; }
+.postit-note[data-size="md"] { --card-w: 226px; --card-min-h: 158px; }
+.postit-note[data-size="lg"] { --card-w: 244px; --card-min-h: 172px; }
+
+/* 인접 포스트잇 간 적당한 겹침 (본문 가림 방지) */
+.postit-note+.postit-note {
+  margin-left: -26px;
 }
 
 /* 상단 반투명 테이프 */
@@ -86,13 +122,43 @@
   pointer-events: none;
 }
 
-/* 손으로 붙인 듯한 불규칙 높낮이와 기울기 */
-.postit-note:nth-child(6n + 1) { --tilt: -3.6deg; --offset-y: -5px; --tape-tilt: 2deg; }
-.postit-note:nth-child(6n + 2) { --tilt: 2.9deg;  --offset-y: 6px;  --tape-tilt: -2.4deg; }
-.postit-note:nth-child(6n + 3) { --tilt: -2.1deg; --offset-y: -3px; --tape-tilt: 1.5deg; }
-.postit-note:nth-child(6n + 4) { --tilt: 3.8deg;  --offset-y: 7px;  --tape-tilt: -1.8deg; }
-.postit-note:nth-child(6n + 5) { --tilt: -3.1deg; --offset-y: -4px; --tape-tilt: 2.2deg; }
-.postit-note:nth-child(6n + 6) { --tilt: 2.4deg;  --offset-y: 5px;  --tape-tilt: -1.4deg; }
+/* 손으로 붙인 듯한 불규칙 높낮이와 기울기 (카드별 고정 속성) */
+.postit-note[data-tilt="0"] { --tilt: -3.2deg; --offset-y: -5px; --tape-tilt: 2deg; }
+.postit-note[data-tilt="1"] { --tilt: 2.6deg;  --offset-y: 5px;  --tape-tilt: -2.2deg; }
+.postit-note[data-tilt="2"] { --tilt: -1.9deg; --offset-y: -2px; --tape-tilt: 1.5deg; }
+.postit-note[data-tilt="3"] { --tilt: 3.4deg;  --offset-y: 6px;  --tape-tilt: -1.8deg; }
+.postit-note[data-tilt="4"] { --tilt: -2.7deg; --offset-y: -4px; --tape-tilt: 2.1deg; }
+.postit-note[data-tilt="5"] { --tilt: 1.8deg;  --offset-y: 4px;  --tape-tilt: -1.3deg; }
+
+.postit-note:nth-child(6n + 2) {
+  --tilt: 2.9deg;
+  --offset-y: 6px;
+  --tape-tilt: -2.4deg;
+}
+
+.postit-note:nth-child(6n + 3) {
+  --tilt: -2.1deg;
+  --offset-y: -3px;
+  --tape-tilt: 1.5deg;
+}
+
+.postit-note:nth-child(6n + 4) {
+  --tilt: 3.8deg;
+  --offset-y: 7px;
+  --tape-tilt: -1.8deg;
+}
+
+.postit-note:nth-child(6n + 5) {
+  --tilt: -3.1deg;
+  --offset-y: -4px;
+  --tape-tilt: 2.2deg;
+}
+
+.postit-note:nth-child(6n + 6) {
+  --tilt: 2.4deg;
+  --offset-y: 5px;
+  --tape-tilt: -1.4deg;
+}
 
 .postit-note:hover,
 .postit-note:focus-visible {
@@ -205,19 +271,23 @@
 
 .postit-content {
   margin: 0;
-  font-size: 0.85rem;
-  line-height: 1.45;
+  font-family: var(--postit-font, 'Gaegu', 'Pretendard', sans-serif);
+  font-size: var(--postit-font-size, 1.02rem);
+  line-height: var(--postit-line-height, 1.38);
   color: #1e293b;
-  font-weight: 500;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.postit-note[data-type="image"] .postit-content {
-  -webkit-line-clamp: 2;
-}
+.postit-note[data-lines="2"] .postit-content { -webkit-line-clamp: 2; }
+.postit-note[data-lines="3"] .postit-content { -webkit-line-clamp: 3; }
+.postit-note[data-lines="4"] .postit-content { -webkit-line-clamp: 4; }
+.postit-note[data-lines="5"] .postit-content { -webkit-line-clamp: 5; }
+.postit-note[data-lines="6"] .postit-content { -webkit-line-clamp: 6; }
 
 .postit-footer {
   margin-top: auto;
@@ -230,9 +300,40 @@
   color: #475569;
 }
 
+.postit-meta-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 5px;
+  line-height: 1.35;
+}
+
 .postit-author {
   font-weight: 700;
   color: #334155;
+}
+
+.postit-source {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.postit-author + .postit-source::before {
+  content: "·";
+  margin-right: 5px;
+  color: #94a3b8;
+  font-weight: 400;
+}
+
+.postit-edited {
+  display: inline-block;
+  color: #64748b;
+  font-size: 0.64rem;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  border-radius: 999px;
+  padding: 0 5px;
+  line-height: 1.45;
 }
 
 .postit-dates {
@@ -267,8 +368,13 @@
   display: none !important;
 }
 
-.postit-nav-prev { left: 4px; }
-.postit-nav-next { right: 4px; }
+.postit-nav-prev {
+  left: 4px;
+}
+
+.postit-nav-next {
+  right: 4px;
+}
 
 .postit-nav:hover {
   background: #ffffff;
@@ -365,8 +471,9 @@
 
 .postit-viewer-content {
   margin: 0 0 14px;
-  font-size: 1rem;
-  line-height: 1.65;
+  font-family: var(--postit-font, 'Gaegu', 'Pretendard', sans-serif);
+  font-size: calc(var(--postit-font-size, 1.02rem) * 1.2);
+  line-height: 1.55;
   white-space: pre-line;
   word-break: keep-all;
   overflow-wrap: anywhere;
@@ -392,14 +499,17 @@
   }
 
   .postit-note {
-    flex: 0 0 192px;
-    width: 192px;
-    min-height: 144px;
+    --card-w: 194px;
+    --card-min-h: 138px;
     padding: 15px 12px 10px;
   }
 
-  .postit-note + .postit-note {
-    margin-left: -64px;
+  .postit-note[data-size="sm"] { --card-w: 184px; --card-min-h: 132px; }
+  .postit-note[data-size="md"] { --card-w: 198px; --card-min-h: 146px; }
+  .postit-note[data-size="lg"] { --card-w: 212px; --card-min-h: 158px; }
+
+  .postit-note+.postit-note {
+    margin-left: -18px;
   }
 
   .postit-image {
@@ -407,7 +517,7 @@
   }
 
   .postit-content {
-    font-size: 0.84rem;
+    font-size: calc(var(--postit-font-size, 1.02rem) * 0.94);
   }
 
   .postit-nav {
@@ -423,4 +533,6 @@
   }
 }
 
-.postit-test-badge[hidden] { display: none !important; }
+.postit-test-badge[hidden] {
+  display: none !important;
+}

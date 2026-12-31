@@ -37,17 +37,47 @@
     }
   }
 
+  function hashString(str) {
+    let h = 2166136261;
+    const s = String(str || '');
+    for (let i = 0; i < s.length; i += 1) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  }
+
+  function computeLineClamp(content, hasImage) {
+    const len = content.length;
+    if (hasImage) return len > 45 ? 3 : 2;
+    if (len <= 28) return 2;
+    if (len <= 55) return 3;
+    if (len <= 85) return 4;
+    if (len <= 120) return 5;
+    return 6;
+  }
+
   function normalizeItem(item) {
     if (!item || typeof item !== 'object') return null;
     if (item.visible === false) return null;
     const brand = BRAND_LABELS[item.brand] ? item.brand : 'main';
-    const type = item.type === 'image' ? 'image' : 'text';
+    const rawType = item.type;
+    const type = rawType === 'image' || rawType === 'mixed' ? rawType : 'text';
     const content = typeof item.content === 'string' ? item.content.trim() : '';
-    const hasImage = type === 'image' && isSafeImageSrc(item.image);
+    const hasImage = (type === 'image' || type === 'mixed') && isSafeImageSrc(item.image);
     if (!content && !hasImage) return null;
 
     const receivedText =
       formatDateLabel('수신', item.receivedAt) || formatDateLabel('확인', item.confirmedAt);
+    const author = typeof item.author === 'string' ? item.author.trim() : '';
+    const source = typeof item.source === 'string' ? item.source.trim() : '';
+    const edited = Boolean(item.edited);
+    const seed = hashString(item.id || content);
+    const fontVariant = String(seed % 4);
+    const sizes = ['sm', 'md', 'lg'];
+    const sizeVariant = sizes[(seed >>> 2) % 3];
+    const tiltVariant = String((seed >>> 4) % 6);
+    const lineClamp = String(computeLineClamp(content, hasImage));
 
     return {
       brand,
@@ -55,11 +85,39 @@
       type,
       content,
       image: hasImage ? item.image.trim() : '',
-      author: typeof item.author === 'string' && item.author.trim() ? item.author.trim() : '익명',
+      author,
+      source,
+      edited,
       receivedText,
+      fontVariant,
+      sizeVariant,
+      tiltVariant,
+      lineClamp,
       pinned: Boolean(item.pinned),
       isTest: Boolean(item.isTest)
     };
+  }
+
+  function appendMetaFooter(container, entry) {
+    const hasAuthorOrSource = Boolean(entry.author || entry.source);
+    const hasMetaLine = hasAuthorOrSource || entry.edited;
+    const hasDates = Boolean(entry.receivedText);
+    if (!hasMetaLine && !hasDates) return false;
+
+    if (hasMetaLine) {
+      const metaLine = el('div', 'postit-meta-line');
+      if (entry.author) metaLine.append(el('span', 'postit-author', entry.author));
+      if (entry.source) metaLine.append(el('span', 'postit-source', entry.source));
+      if (entry.edited) metaLine.append(el('span', 'postit-edited', '발췌·수정'));
+      container.append(metaLine);
+    }
+
+    if (hasDates) {
+      const dates = el('div', 'postit-dates');
+      dates.append(el('span', '', entry.receivedText));
+      container.append(dates);
+    }
+    return true;
   }
 
   function createViewer() {
@@ -82,9 +140,7 @@
     const contentEl = el('p', 'postit-viewer-content');
 
     const footer = el('div', 'postit-viewer-footer');
-    const authorEl = el('span', 'postit-author');
-    const datesEl = el('div', 'postit-dates');
-    footer.append(authorEl, datesEl);
+    footer.hidden = true;
 
     dialog.append(header, img, contentEl, footer);
     document.body.append(dialog);
@@ -101,6 +157,7 @@
     return {
       open(entry) {
         dialog.dataset.brand = entry.brand;
+        dialog.dataset.font = entry.fontVariant;
         brandBadge.textContent = entry.brandLabel;
         testBadge.hidden = !entry.isTest;
 
@@ -115,11 +172,9 @@
 
         contentEl.textContent = entry.content;
         contentEl.hidden = !entry.content;
-        authorEl.textContent = entry.author;
 
-        datesEl.replaceChildren();
-        if (entry.receivedText) datesEl.append(el('span', '', entry.receivedText));
-        datesEl.hidden = !entry.receivedText;
+        footer.replaceChildren();
+        footer.hidden = !appendMetaFooter(footer, entry);
 
         if (typeof dialog.showModal === 'function') {
           dialog.showModal();
@@ -136,6 +191,10 @@
     card.type = 'button';
     card.dataset.brand = entry.brand;
     card.dataset.type = entry.type;
+    card.dataset.font = entry.fontVariant;
+    card.dataset.size = entry.sizeVariant;
+    card.dataset.tilt = entry.tiltVariant;
+    card.dataset.lines = entry.lineClamp;
     if (isClone) {
       card.setAttribute('aria-hidden', 'true');
       card.tabIndex = -1;
@@ -165,15 +224,9 @@
     }
 
     const footer = el('div', 'postit-footer');
-    footer.append(el('span', 'postit-author', entry.author));
-
-    if (entry.receivedText) {
-      const dates = el('div', 'postit-dates');
-      dates.append(el('span', '', entry.receivedText));
-      footer.append(dates);
+    if (appendMetaFooter(footer, entry)) {
+      card.append(footer);
     }
-
-    card.append(footer);
     card.addEventListener('click', () => onOpen(entry));
     return card;
   }
