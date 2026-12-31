@@ -1,6 +1,17 @@
 {
-  "updated_at": "2026-12-31T09:33:13.683418+00:00",
+  "updated_at": "2026-12-31T10:29:05.696478+00:00",
   "items": [
+    {
+      "id": "postit-1798712934116",
+      "brand": "english-eye",
+      "type": "mixed",
+      "content": "원장님, 부원장님 따뜻한 가르침에 감사드려요~",
+      "createdAt": "2026-12-31",
+      "visible": true,
+      "pinned": false,
+      "author": "잉글리시아이, 강담수학 조OO 모",
+      "image": "images/postits/postit-postit-1798712934116.webp?v=3370a96a9d"
+    },
     {
       "id": "postit-001",
       "brand": "nopigom",
