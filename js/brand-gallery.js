@@ -19,7 +19,7 @@
  function card(r,url,title,image,label){const a=el('a');a.href=url;a.target='_blank';a.rel='noopener noreferrer';if(image){const im=el('img');im.alt='';im.loading='eager';im.decoding='async';im.onerror=()=>im.remove();im.src=image;a.append(im)}if(label)a.append(el('span',label));a.append(el('strong',title));r.append(a)}
  let blogDataPromise=null;
  function getBlogData(){if(!blogDataPromise){blogDataPromise=fetch('data/blog-posts.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error();return r.json()}).catch(()=>null)}return blogDataPromise}
- function renderBrandBlogs(r,brandPosts){for(const post of brandPosts){if(!post||!post.url||!post.title)continue;const label=(post.tag?post.tag+' · ':'')+'관련 블로그 살펴보기 ↗';card(r,post.url,post.title,post.image||'images/blog-fallback-web.webp',label)}}
+ function renderBrandBlogs(r,brandPosts){for(const post of brandPosts){if(!post||!post.url||!post.title)continue;const label=(post.tag?post.tag+' · ':'')+'관련 블로그 살펴보기 ↗';card(r,post.url,post.title,post.image||'images/blog-fallback-web.webp?v=8132b9d675',label)}}
  for(const p of document.querySelectorAll('.brand-inline[data-brand]')){
   const slug=p.dataset.brand;if(!/^[a-z0-9-]+$/.test(slug))continue;
   const t=document.querySelector('[aria-controls="'+p.id+'"]'),g=p.querySelector('.brand-gallery'),r=p.querySelector('.brand-related');if(!t||!g||!r)continue;
